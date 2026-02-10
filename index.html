@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Diana 💜</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="musica" src="music/twilight.mp3" loop></audio>
+
+<div id="tulipanes"></div>
+<canvas id="lluvia"></canvas>
+
+<!-- PANTALLA 1 -->
+<section class="pantalla" id="p1">
+  <h1>Hola mi princesa hermosa</h1>
+  <p class="texto-lento">
+    Desde hace casi 4 años,<br>
+    mi mundo es más bonito contigo…
+  </p>
+  <p class="hint">toca la pantalla 💜</p>
+</section>
+
+<!-- PANTALLA 2 -->
+<section class="pantalla oculto" id="p2">
+  <h2>Quiero que sepas algo</h2>
+
+  <div class="cuadro-grande">
+    <p id="texto-diana">
+      <span>Sé que amas el color morado 💜</span>
+      <span>Que los días de lluvia te dan paz 🌧️</span>
+      <span>Que dormir es uno de tus placeres favoritos 😴</span>
+      <span>
+        Y que te encanta sentir que te aman<br>
+        con hechos… no solo palabras 🌷
+      </span>
+      <span>
+        Y todo eso…<br>
+        me hace amarte cada día más 💜
+      </span>
+    </p>
+  </div>
+</section>
+
+<!-- PANTALLA 3 -->
+<section class="pantalla oculto" id="p3">
+  <p class="texto-profundo">
+    Así que por todo esto…<br><br>
+    hoy quiero preguntarte<br>
+    con mucho amor 💖
+  </p>
+</section>
+
+<!-- PANTALLA 4 – LA MÁS PERFECTA -->
+<section class="pantalla oculto pregunta-final" id="p4">
+  <div class="cuadro-pregunta">
+    <h2 class="titulo-romantico">
+      ¿Quieres ser<br>
+      mi San Valentín? ❤️
+    </h2>
+
+    <p class="sub-romantico">
+      no es una pregunta cualquiera…<br>
+      es una promesa 💕
+    </p>
+
+    <div class="botones">
+      <button id="no">No</button>
+      <button id="si" disabled>Sí</button>
+    </div>
+
+    <p id="mensaje-juego" class="mensaje-juego">
+      APLÁSTALO NOOO 😆
+    </p>
+  </div>
+</section>
+
+<!-- PANTALLA 5 -->
+<section class="pantalla oculto" id="p5">
+  <p class="final">
+    Te amo 3 millones…<br><br>
+    y uno más<br>
+    por cada día que venga 💜♾️
+  </p>
+
+  <p class="hint-oculto">
+    mantén presionado un momento… 👀
+  </p>
+
+  <div id="mensaje-oculto" class="mensaje-oculto">
+    Nos vemos el sábado<br>
+    con mucho amor,<br>
+    tu zambo 💜
+  </div>
+</section>
+
+<script src="script.js"></script>
+<script src="tulips.js"></script>
+<script src="rain.js"></script>
+</body>
+</html>

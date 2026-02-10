@@ -1,0 +1,241 @@
+*{
+  box-sizing:border-box;
+  font-family:"Playfair Display", Georgia, serif;
+}
+
+body{
+  margin:0;
+  background:linear-gradient(180deg,#fdf4ff,#fbcfe8,#c084fc);
+  color:#2a003a;
+  overflow:hidden;
+}
+
+/* TRANSICIONES */
+.pantalla{
+  position:relative;
+  z-index:2;
+  height:100vh;
+  width:100%;
+  padding:26px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  transition:opacity 1.2s ease, transform 1.2s ease;
+}
+
+.oculto{
+  display:none;
+}
+
+.pantalla{
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity 1.2s ease, transform 1.2s ease;
+}
+
+/* TEXTOS */
+h1,h2{
+  font-weight:500;
+  color:#4a004f;
+}
+
+.texto-lento{
+  font-size:1.2rem;
+  line-height:1.9;
+  margin-top:18px;
+  animation:aparecer 4s ease;
+}
+
+.hint{
+  margin-top:28px;
+  opacity:.7;
+}
+
+/* CUADRO ELLA */
+.cuadro-grande{
+  margin-top:32px;
+  padding:34px;
+  border-radius:32px;
+  background:rgba(255,255,255,.65);
+  backdrop-filter:blur(14px);
+  box-shadow:0 25px 50px rgba(0,0,0,.25);
+}
+
+#texto-diana span{
+  display:block;
+  opacity:0;
+  margin-bottom:22px;
+  animation:aparecerLinea 3.5s ease forwards;
+}
+
+#texto-diana span:nth-of-type(1){ animation-delay:2s; }
+#texto-diana span:nth-of-type(2){ animation-delay:7s; }
+#texto-diana span:nth-of-type(3){ animation-delay:12s; }
+#texto-diana span:nth-of-type(4){ animation-delay:17s; }
+#texto-diana span:nth-of-type(5){ animation-delay:22s; }
+
+/* TEXTO PROFUNDO */
+.texto-profundo{
+  font-size:1.55rem;
+  line-height:2;
+  color:#5b005f;
+  animation:aparecer 4s ease;
+}
+
+/* PREGUNTA FINAL */
+.pregunta-final{
+  background:linear-gradient(180deg,#fde2f3,#f9a8d4,#c084fc);
+}
+
+.cuadro-pregunta{
+  padding:38px;
+  border-radius:36px;
+  background:rgba(255,255,255,.55);
+  backdrop-filter:blur(18px);
+  box-shadow:0 35px 70px rgba(0,0,0,.35);
+}
+
+.titulo-romantico{
+  font-size:2.6rem;
+  line-height:1.4;
+  color:#8b0030;
+  text-shadow:0 0 20px rgba(255,105,180,.5);
+}
+
+.sub-romantico{
+  margin-top:16px;
+  font-size:1.2rem;
+  color:#6b002f;
+}
+
+/* BOTONES */
+.botones{
+  margin-top:30px;
+  display:flex;
+  gap:22px;
+}
+
+button{
+  border:none;
+  border-radius:999px;
+  padding:16px 40px;
+  font-size:1.15rem;
+  cursor:pointer;
+  transition:all .5s ease;
+}
+
+#si{
+  background:linear-gradient(135deg,#ff4d6d,#ffb3c1);
+  color:#fff;
+  box-shadow:0 15px 35px rgba(255,77,109,.6);
+}
+
+#si:disabled{
+  opacity:.4;
+  transform:scale(.9);
+}
+
+#no{
+  background:#6b002f;
+  color:#fff;
+}
+
+/* FINAL */
+.final{
+  font-size:1.6rem;
+  line-height:2;
+  color:#4a004f;
+  animation:aparecer 5s ease;
+}
+
+.hint-oculto{
+  margin-top:30px;
+  opacity:.6;
+}
+
+/* MENSAJE OCULTO */
+.mensaje-oculto{
+  margin-top:32px;
+  padding:26px;
+  border-radius:26px;
+  background:rgba(255,255,255,.7);
+  color:#4a004f;
+  opacity:0;
+  transform:scale(.9);
+  transition:all 1s ease;
+}
+
+.mensaje-oculto.visible{
+  opacity:1;
+  transform:scale(1);
+}
+
+/* CORAZONES */
+#corazones{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+}
+
+.corazon{
+  position:absolute;
+  width:22px;
+  height:22px;
+  background:#ff4d6d;
+  transform:rotate(45deg);
+  animation:latir 1.2s infinite ease-in-out, flotar 10s linear infinite;
+  box-shadow:0 0 14px rgba(255,77,109,.6);
+}
+
+.corazon::before,
+.corazon::after{
+  content:"";
+  position:absolute;
+  width:22px;
+  height:22px;
+  background:#ff4d6d;
+  border-radius:50%;
+}
+
+.corazon::before{ top:-11px; left:0; }
+.corazon::after{ left:-11px; top:0; }
+
+/* EFECTOS */
+#tulipanes, #lluvia{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+#tulipanes{ z-index:1; }
+#lluvia{ z-index:0; }
+
+/* LLUVIA SUAVE FINAL */
+.lluvia-suave canvas{
+  opacity:.35;
+  filter:blur(.6px);
+}
+
+/* ANIMACIONES */
+@keyframes aparecer{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes aparecerLinea{
+  from{opacity:0; transform:translateY(14px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes latir{
+  0%,100%{ transform:rotate(45deg) scale(1); }
+  50%{ transform:rotate(45deg) scale(1.2); }
+}
+
+@keyframes flotar{
+  from{ transform:translateY(100vh) rotate(45deg); }
+  to{ transform:translateY(-120vh) rotate(45deg); }
+}
